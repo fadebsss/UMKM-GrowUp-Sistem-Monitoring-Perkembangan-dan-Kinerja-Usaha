@@ -1,0 +1,6 @@
+package com.growup.controller;
+import com.growup.model.Entry;import com.growup.repo.*;import jakarta.servlet.http.HttpSession;import org.springframework.stereotype.Controller;import org.springframework.web.bind.annotation.*;import java.time.LocalDate;import java.util.List;
+@Controller public class EntryController{
+private final BusinessRepo businesses;private final EntryRepo entries;public EntryController(BusinessRepo b,EntryRepo e){businesses=b;entries=e;}
+@PostMapping("/entry/add") String add(HttpSession s,@RequestParam Long businessId,@RequestParam String type,@RequestParam String title,@RequestParam double amount,@RequestParam String entryDate,@RequestParam(required=false) String notes){var b=businesses.findById(businessId).orElseThrow();if(!b.getOwner().getId().equals((Long)s.getAttribute("uid")))return "redirect:/client/transaksi";if(amount<=0||!List.of("PENJUALAN","PENGELUARAN").contains(type))return "redirect:/client/transaksi";entries.save(new Entry(b,type,title,amount,LocalDate.parse(entryDate),notes));return "redirect:/client/transaksi";}
+}

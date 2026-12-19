@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+target/
+.idea/
+.vscode/
+*.log
+current-run.txt
+final-run.txt
+log.txt
+run-after-correct-directory.txt
+run-live.txt

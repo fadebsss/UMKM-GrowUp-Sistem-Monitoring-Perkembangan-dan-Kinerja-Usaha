@@ -1,0 +1,21 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard GrowUp</title><link rel="stylesheet" href="/css/style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body><div th:replace="~{fragments :: clientnav}"></div><main class="wrap"><section class="hero"><div><span class="eyebrow">BUSINESS PERFORMANCE</span><h1>Halo, <span th:text="${userName}"></span>!</h1><p>Pantau kinerja bisnis dan ambil keputusan berdasarkan data usahamu.</p><a class="btn white" href="/client/transaksi">+ Catat transaksi</a></div><div class="hero-symbol">↗</div></section><div class="metrics"><article><span>Total penjualan</span><b th:text="'Rp '+${#numbers.formatDecimal(income,0,'POINT',0,'COMMA')}"></b></article><article><span>Total pengeluaran</span><b th:text="'Rp '+${#numbers.formatDecimal(expense,0,'POINT',0,'COMMA')}"></b></article><article class="green"><span>Estimasi keuntungan</span><b th:text="'Rp '+${#numbers.formatDecimal(profit,0,'POINT',0,'COMMA')}"></b></article></div><div class="columns"><section class="panel"><h2>Ringkasan kinerja</h2><p class="muted">Penjualan dibandingkan pengeluaran</p><canvas id="chart"></canvas></section><section class="panel"><h2>Profil usaha</h2><div class="business" th:each="b:${businesses}"><b th:text="${b.name}"></b><small th:text="${b.category}+' · '+${b.city}"></small></div></section></div><section class="panel"><h2>Transaksi terbaru</h2><div class="scroll"><table><thead><tr><th>Tanggal</th><th>Aktivitas</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody><tr th:each="e:${entries}"><td th:text="${e.entryDate}"></td><td th:text="${e.title}"></td><td th:text="${e.type}"></td><td th:text="'Rp '+${#numbers.formatDecimal(e.amount,0,'POINT',0,'COMMA')}"></td></tr></tbody></table></div></section></main><script th:inline="javascript">
+const dashboardData = {
+  income: [[${income}]],
+  expense: [[${expense}]]
+};
+new Chart(document.getElementById('chart'),{
+  type:'bar',
+  data:{
+    labels:['Penjualan','Pengeluaran'],
+    datasets:[{
+      data:[dashboardData.income,dashboardData.expense],
+      backgroundColor:['#1d9a6c','#f0a24a'],
+      borderRadius:8
+    }]
+  },
+  options:{
+    plugins:{legend:{display:false}},
+    scales:{y:{beginAtZero:true}}
+  }
+});
+</script></body></html>
